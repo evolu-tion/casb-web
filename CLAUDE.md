@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-CASB (Center for Agricultural Systems Biology) profile website for KMUTT. Built on the **AstroWind** template, using Astro (v6), Tailwind CSS v4, MDX, and TypeScript 6. Deployed at `https://bml.kmutt.ac.th/v2` with a base path of `v2/`.
+CASB (Center for Agricultural Systems Biology) profile website for KMUTT. Built on the **AstroWind** template, using Astro (v7, Node >=22.23.4), Tailwind CSS v4, MDX, and TypeScript 6. Deployed at `https://bml.kmutt.ac.th/v2` with a base path of `v2/`.
 
 ## Commands
 
@@ -45,7 +45,7 @@ Navigation links are centralized in **`src/navigation.js`** (header + footer). U
 
 ### Content
 
-**Blog posts** use Astro v6 Content Collections (loader-based API):
+**Blog posts** use Astro Content Collections (loader-based API):
 - Files: `src/content/post/*.md` or `.mdx`
 - Schema config: `src/content.config.ts` (uses `glob` loader + Zod imported directly from `zod`, not `astro:content`). Required field: `title`. Optional: `publishDate`, `updateDate`, `draft`, `excerpt`, `image`, `category`, `tags`, `author`, `metadata`.
 - Date strings must be ISO format (e.g., `2025-11-23T00:00:00Z`).
@@ -69,11 +69,11 @@ src/pages/          — Astro file-based routing; blog uses dynamic [...blog]/ r
 Tailwind is configured entirely through CSS (no `tailwind.config.cjs`):
 - Entry point: `src/assets/styles/tailwind.css` — uses `@import "tailwindcss"`, `@theme` for custom design tokens, `@plugin "@tailwindcss/typography"`, and `@custom-variant dark` for class-based dark mode.
 - Loaded via `@tailwindcss/vite` Vite plugin (not the old `@astrojs/tailwind` integration).
-- **Both `@tailwindcss/vite` and `tailwindcss` are pinned to `^4.2.4`**, and **Vite is pinned to `^7.x`** via `overrides` in `package.json`. Do not bump these — `@tailwindcss/vite >=4.3.0` bundles Vite 8 (Rolldown) which conflicts with Astro 6's Vite 7.
+- Vite 8 comes from Astro 7; there is no Vite override. `vite.build.cssTarget` in `astro.config.mjs` keeps vendor prefixes such as `-webkit-backdrop-filter`, which the default minifier target drops.
 
 ### Build-time integrations
 
-- **`src/utils/frontmatter.mjs`** — remark plugin (`readingTimeRemarkPlugin`) + rehype plugin (`responsiveTablesRehypePlugin`). Both are registered in `astro.config.mjs`; do not remove without updating that file.
+- **`src/utils/frontmatter.mjs`** — remark plugin (`readingTimeRemarkPlugin`) + rehype plugin (`responsiveTablesRehypePlugin`). Both are registered in `astro.config.mjs` through `markdown.processor: unified(...)` from `@astrojs/markdown-remark` (Astro 7's default processor does not run remark/rehype plugins); do not remove without updating that file.
 - **`src/utils/tasks.mjs`** — custom Astro integration that appends the generated sitemap URL to `robots.txt` after each production build.
 - **`astro-compress`** — compresses CSS, HTML, and JS during build (Image and SVG compression are disabled).
 - **Icons** — provided by `astro-icon` with `tabler` and `flat-color-icons` icon sets; `~` alias maps to `src/`.
@@ -86,8 +86,8 @@ The `image: {}` config in `astro.config.mjs` is intentionally minimal (the old `
 
 | Package | Pinned version | Reason |
 |---|---|---|
-| `tailwindcss` | `^4.2.4` | v4.3+ brings Vite 8 conflict |
-| `@tailwindcss/vite` | `^4.2.4` | same |
-| `vite` (override) | `^7.x` | Astro 6 requires Vite 7 |
+| `typescript` | `^6.x` | `@astrojs/check` and `typescript-eslint` do not support v7 yet |
+| `js-yaml` | `^4.x` | v5 is a major upgrade, not audited yet |
+| `css-select`, `css-what`, `domutils`, `postcss-selector-parser` (overrides) | patched majors/minors | Security fixes; remove once `svgo` and `@tailwindcss/typography` depend on patched versions |
 | `unpic` | `^3.x` | v4 changed `transformUrl`/`parseUrl` API — needs audit before upgrading |
 | `eslint` | `^9.x` | v10 drops `.eslintrc.js` legacy config; upgrading requires migrating to `eslint.config.mjs` flat config |
