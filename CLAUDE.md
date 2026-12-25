@@ -90,4 +90,4 @@ The `image: {}` config in `astro.config.mjs` is intentionally minimal (the old `
 | `@tailwindcss/vite` | `^4.2.4` | same |
 | `vite` (override) | `^7.x` | Astro 6 requires Vite 7 |
 | `unpic` | `^3.x` | v4 changed `transformUrl`/`parseUrl` API — needs audit before upgrading |
-| `eslint` | `^9.x` | v10 drops `.eslintrc.js` legacy config; upgrading requires migrating to `eslint.config.mjs` flat config |
+| `eslint` | `^9.x` | Config is flat (`eslint.config.mjs`). `eslint-plugin-jsx-a11y` does not support v10; `eslint-plugin-astro` v3 requires it, so stay on `eslint-plugin-astro` v1 |
