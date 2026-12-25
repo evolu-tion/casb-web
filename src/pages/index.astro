@@ -7,6 +7,8 @@ import Features from '~/components/widgets/Features.astro';
 import Features2 from '~/components/widgets/Features2.astro';
 import BlogLatestPosts from '~/components/widgets/BlogLatestPosts.astro';
 
+import { getPermalink } from '~/utils/permalinks';
+
 const metadata = {
   title: 'Center for Agricultural Systems Biology - CASB',
   ignoreTitleTemplate: true,
@@ -18,7 +20,7 @@ const metadata = {
 
   <Hero
     actions={[
-      { text: 'Discover more', href: '/v2/about' },
+      { text: 'Discover more', href: getPermalink('/about') },
     ]}
     image={{ src: '~/assets/images/systems-biology-integration.png', alt: 'Agricultural Systems Biology' }}
   >
@@ -77,54 +79,54 @@ const metadata = {
         title: 'MePPI-In',
         description: "Genome-wide prediction of protein-protein interaction network of cassava using interolog-based method",
         icon: 'flat-color-icons:org-unit',
-        link: '/ppi',
+        link: 'https://bml.kmutt.ac.th/ppi',
       },
       {
         title: 'MePPI-U',
         description:
           "Integrative interactome network inferring the dynamic protein-protein interaction in cassava",
         icon: 'flat-color-icons:gallery',
-        link: '/ppi2',
+        link: 'https://bml.kmutt.ac.th/ppi2',
       },
       {
         title: 'MeRecon',
         description:
           'Carbon assimilation pathway of cassava',
         icon: 'flat-color-icons:approval',
-        link: '/MeRecon'
+        link: 'https://bml.kmutt.ac.th/MeRecon'
       },
       {
         title: 'ph-MeRecon',
         description:
           "The compartmentalized network of primary carbon metabolism in photosynthetic tissues of cassava",
         icon: 'flat-color-icons:document',
-        link: '/ph-MeRecon'
+        link: 'https://bml.kmutt.ac.th/ph-MeRecon'
       },
       {
         title: 'Me-miRNA',
         description:
           'Cassava microRNAs collection',
         icon: 'flat-color-icons:advertising',
-        link: '/miRNAs'
+        link: 'https://bml.kmutt.ac.th/miRNAs'
       },
       {
         title: 'Me-lncRNAs',
         description: 'Long non-coding RNA network',
         icon: 'flat-color-icons:currency-exchange',
-        link: '/Me-lncRNAs'
+        link: 'https://bml.kmutt.ac.th/Me-lncRNAs'
       },
       {
         title: 'MeTRN',
         description: 'A Cassava Whole-genome Transcriptional Regulatory Network',
         icon: 'flat-color-icons:voice-presentation',
-        link: '/MeTRN'
+        link: 'https://bml.kmutt.ac.th/MeTRN'
       },
       {
         title: 'Plant-DTI',
         description:
           'Plant DBD-TFBS Interaction Prediction',
         icon: 'flat-color-icons:business-contact',
-        link: '/Plant-DTI'
+        link: 'https://bml.kmutt.ac.th/Plant-DTI'
       },
       {
         title: 'mmGEM',

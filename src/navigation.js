@@ -36,35 +36,35 @@ export const headerData = {
       links: [
         {
           text: 'MePPI-In',
-          href: '/ppi',
+          href: 'https://bml.kmutt.ac.th/ppi',
         },
         {
           text: 'MePPI-U',
-          href: '/ppi2',
+          href: 'https://bml.kmutt.ac.th/ppi2',
         },
         {
           text: 'MeRecon',
-          href: '/MeRecon',
+          href: 'https://bml.kmutt.ac.th/MeRecon',
         },
         {
           text: 'ph-MeRecon',
-          href: '/ph-MeRecon',
+          href: 'https://bml.kmutt.ac.th/ph-MeRecon',
         },
         {
           text: 'Me-miRNA',
-          href: '/miRNAs',
+          href: 'https://bml.kmutt.ac.th/miRNAs',
         },
         {
           text: 'Me-lncRNAs',
-          href: '/Me-lncRNAs',
+          href: 'https://bml.kmutt.ac.th/Me-lncRNAs',
         },
         {
           text: 'MeTRN',
-          href: '/MeTRN',
+          href: 'https://bml.kmutt.ac.th/MeTRN',
         },
         {
           text: 'Plant-DTI',
-          href: '/Plant-DTI',
+          href: 'https://bml.kmutt.ac.th/Plant-DTI',
         },
         {
           text: 'mmGEM',
@@ -119,35 +119,35 @@ export const footerData = {
       links: [
         {
           text: 'MePPI-In',
-          href: '/ppi',
+          href: 'https://bml.kmutt.ac.th/ppi',
         },
         {
           text: 'MePPI-U',
-          href: '/ppi2',
+          href: 'https://bml.kmutt.ac.th/ppi2',
         },
         {
           text: 'MeRecon',
-          href: '/MeRecon',
+          href: 'https://bml.kmutt.ac.th/MeRecon',
         },
         {
           text: 'ph-MeRecon',
-          href: '/ph-MeRecon',
+          href: 'https://bml.kmutt.ac.th/ph-MeRecon',
         },
         {
           text: 'Me-miRNA',
-          href: '/miRNAs',
+          href: 'https://bml.kmutt.ac.th/miRNAs',
         },
         {
           text: 'Me-lncRNAs',
-          href: '/Me-lncRNAs',
+          href: 'https://bml.kmutt.ac.th/Me-lncRNAs',
         },
         {
           text: 'MeTRN',
-          href: '/MeTRN',
+          href: 'https://bml.kmutt.ac.th/MeTRN',
         },
         {
           text: 'Plant-DTI',
-          href: '/Plant-DTI',
+          href: 'https://bml.kmutt.ac.th/Plant-DTI',
         }
       ],
     },
