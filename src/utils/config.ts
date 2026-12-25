@@ -92,7 +92,10 @@ const getSite = () => {
     googleSiteVerificationId: '',
   };
 
-  return merge({}, _default, config?.site ?? {}) as SiteConfig;
+  // Lets a deploy such as GitHub Pages use another address than config.yaml; merge skips unset values.
+  const env = { site: process.env.SITE_URL, base: process.env.SITE_BASE };
+
+  return merge({}, _default, config?.site ?? {}, env) as SiteConfig;
 };
 
 const getMetadata = () => {

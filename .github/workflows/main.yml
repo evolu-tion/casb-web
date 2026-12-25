@@ -37,6 +37,9 @@ jobs:
 
       - name: Build Astro site
         run: npm run build
+        env:
+          SITE_URL: https://evolu-tion.github.io/casb-web
+          SITE_BASE: casb-web/
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
