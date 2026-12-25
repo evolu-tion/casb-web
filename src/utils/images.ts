@@ -6,7 +6,7 @@ const load = async function () {
   let images: Record<string, () => Promise<unknown>> | undefined = undefined;
   try {
     images = import.meta.glob('~/assets/images/**/*.{jpeg,jpg,png,tiff,webp,gif,svg,JPEG,JPG,PNG,TIFF,WEBP,GIF,SVG}');
-  } catch (e) {
+  } catch {
     // continue regardless of error
   }
   return images;
@@ -83,7 +83,7 @@ export const adaptOpenGraphImages = async (
           if (typeof _img.src === 'string') {
             try {
               imgUrl = astroSite instanceof URL ? String(new URL(_img.src, astroSite)) : _img.src;
-            } catch (e) {
+            } catch {
               imgUrl = _img.src;
             }
           }
